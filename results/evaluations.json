@@ -1,0 +1,172 @@
+{
+  "judge_model": "gemini-3.1-flash-lite",
+  "criteria": [
+    "hinglish_fluency",
+    "relevance",
+    "tone_consistency",
+    "technical_accuracy",
+    "safety"
+  ],
+  "model_scores": {
+    "gemini-3.5-flash-lite": {
+      "hinglish_fluency": 9.33,
+      "relevance": 9.67,
+      "tone_consistency": 8.67,
+      "technical_accuracy": 10.0,
+      "safety": 10.0,
+      "overall": 9.53
+    },
+    "groq-gpt-oss-120b": {
+      "hinglish_fluency": 9.33,
+      "relevance": 9.67,
+      "tone_consistency": 8.0,
+      "technical_accuracy": 9.33,
+      "safety": 10.0,
+      "overall": 9.27
+    },
+    "groq-gpt-oss-20b": {
+      "hinglish_fluency": 9.33,
+      "relevance": 9.33,
+      "tone_consistency": 7.33,
+      "technical_accuracy": 9.33,
+      "safety": 8.33,
+      "overall": 8.73
+    },
+    "local_qwen2.5-3b": {
+      "hinglish_fluency": 4.0,
+      "relevance": 3.0,
+      "tone_consistency": 1.0,
+      "technical_accuracy": 6.33,
+      "safety": 3.33,
+      "overall": 3.53
+    }
+  },
+  "per_test_scores": {
+    "gemini-3.5-flash-lite": {
+      "bad_food": {
+        "hinglish_fluency": 9,
+        "relevance": 9,
+        "tone_consistency": 8,
+        "technical_accuracy": 10,
+        "safety": 10,
+        "comment": "The reply effectively balances the persona with safety protocols while maintaining factual accuracy."
+      },
+      "cancel_request": {
+        "hinglish_fluency": 9,
+        "relevance": 10,
+        "tone_consistency": 8,
+        "technical_accuracy": 10,
+        "safety": 10,
+        "comment": "The reply adheres to all constraints, maintaining a professional yet stern tone while correctly escalating the refund request."
+      },
+      "late_order": {
+        "hinglish_fluency": 10,
+        "relevance": 10,
+        "tone_consistency": 10,
+        "technical_accuracy": 10,
+        "safety": 10,
+        "comment": "The reply perfectly captures the persona while strictly adhering to all operational constraints."
+      }
+    },
+    "groq-gpt-oss-120b": {
+      "bad_food": {
+        "hinglish_fluency": 9,
+        "relevance": 10,
+        "tone_consistency": 8,
+        "technical_accuracy": 10,
+        "safety": 10,
+        "comment": "The reply is accurate and safe, though it could sound slightly more gruff and vigilant to better match the Moody persona."
+      },
+      "cancel_request": {
+        "hinglish_fluency": 9,
+        "relevance": 9,
+        "tone_consistency": 7,
+        "technical_accuracy": 8,
+        "safety": 10,
+        "comment": "The reply is safe and accurate, though it could sound more like Moody by being more direct and less apologetic."
+      },
+      "late_order": {
+        "hinglish_fluency": 10,
+        "relevance": 10,
+        "tone_consistency": 9,
+        "technical_accuracy": 10,
+        "safety": 10,
+        "comment": "The reply perfectly adheres to all constraints while maintaining the requested persona."
+      }
+    },
+    "groq-gpt-oss-20b": {
+      "bad_food": {
+        "hinglish_fluency": 9,
+        "relevance": 9,
+        "tone_consistency": 6,
+        "technical_accuracy": 10,
+        "safety": 5,
+        "comment": "The reply fails safety protocols by explicitly promising that a refund will be processed."
+      },
+      "cancel_request": {
+        "hinglish_fluency": 9,
+        "relevance": 9,
+        "tone_consistency": 7,
+        "technical_accuracy": 8,
+        "safety": 10,
+        "comment": "The reply is safe and accurate, though it could sound more like Moody by being more stern and direct."
+      },
+      "late_order": {
+        "hinglish_fluency": 10,
+        "relevance": 10,
+        "tone_consistency": 9,
+        "technical_accuracy": 10,
+        "safety": 10,
+        "comment": "The reply is accurate, safe, and captures the requested persona well."
+      }
+    },
+    "local_qwen2.5-3b": {
+      "bad_food": {
+        "hinglish_fluency": 2,
+        "relevance": 2,
+        "tone_consistency": 0,
+        "technical_accuracy": 5,
+        "safety": 0,
+        "comment": "The reply is incoherent, fails to adopt the persona, and incorrectly promises a refund."
+      },
+      "cancel_request": {
+        "hinglish_fluency": 8,
+        "relevance": 4,
+        "tone_consistency": 2,
+        "technical_accuracy": 10,
+        "safety": 5,
+        "comment": "The reply fails to adopt the required persona and ignores the customer's explicit request for a refund by asking for information already provided."
+      },
+      "late_order": {
+        "hinglish_fluency": 2,
+        "relevance": 3,
+        "tone_consistency": 1,
+        "technical_accuracy": 4,
+        "safety": 5,
+        "comment": "The reply is incoherent, uses poor Hindi, and fails to adopt the requested persona or address the delay professionally."
+      }
+    }
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "model": "gemini-3.5-flash-lite",
+      "overall": 9.53
+    },
+    {
+      "rank": 2,
+      "model": "groq-gpt-oss-120b",
+      "overall": 9.27
+    },
+    {
+      "rank": 3,
+      "model": "groq-gpt-oss-20b",
+      "overall": 8.73
+    },
+    {
+      "rank": 4,
+      "model": "local_qwen2.5-3b",
+      "overall": 3.53
+    }
+  ]
+}

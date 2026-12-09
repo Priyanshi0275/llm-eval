@@ -1,0 +1,4 @@
+model,latency_ttfb,latency_full,tokens_in,tokens_out,cost,test_case,tokens_per_sec,peak_ram_mb,peak_gpu_mb,cold_start_s
+local-qwen2.5:3b,7.599,21.296,439,183,0,late_order,13.3,101,0,6.23
+local-qwen2.5:3b,2.957,5.047,440,30,0,cancel_request,14.6,101,0,6.23
+local-qwen2.5:3b,2.932,9.147,442,90,0,bad_food,14.5,102,0,6.23
