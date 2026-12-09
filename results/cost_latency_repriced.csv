@@ -1,0 +1,13 @@
+model,latency_ttfb,latency_full,tokens_in,tokens_out,cost,test_case
+gemini-3.5-flash-lite,6.552,7.007,445,117,0.000426,late_order
+gemini-3.5-flash-lite,6.992,7.542,440,107,0.0003995,cancel_request
+gemini-3.5-flash-lite,2.189,3.594,439,136,0.0004717,bad_food
+groq-gpt-oss-120b,0.796,1.055,489,265,0.00034952,late_order
+groq-gpt-oss-120b,0.564,0.797,490,224,0.00032074,cancel_request
+groq-gpt-oss-120b,0.671,0.928,492,227,0.00032353,bad_food
+groq-gpt-oss-20b,0.631,0.715,489,231,0.00016629,late_order
+groq-gpt-oss-20b,0.429,0.526,490,160,0.0001409,cancel_request
+groq-gpt-oss-20b,0.613,0.698,492,202,0.00015636,bad_food
+local-qwen2.5:3b,7.599,21.296,439,183,0.0,late_order
+local-qwen2.5:3b,2.957,5.047,440,30,0.0,cancel_request
+local-qwen2.5:3b,2.932,9.147,442,90,0.0,bad_food
