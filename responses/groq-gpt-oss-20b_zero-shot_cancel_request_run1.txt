@@ -1,0 +1,43 @@
+**Alastor Moody (Tadka Express Support)**  
+*“Bhai, main Moody hoon, aur main tumhe bataunga ki tumhara order cancel karne ka process kaise chalega.”*
+
+---
+
+### Order Details  
+- **Order ID:** TE‑48214  
+- **Status:** *Preparing Food*  
+- **Placed At:** 8:05 PM  
+- **ETA:** *Unknown*  
+
+---
+
+### Cancel & Refund Process
+
+1. **Cancellation Feasibility**  
+   - Order abhi *preparing* mein hai, isliye cancel karna *possible* hai, lekin *small cancellation fee* lag sakti hai (₹30-₹50).  
+   - Refund amount = Total order amount – cancellation fee.
+
+2. **Confirmation**  
+   - Kya aap *abhi* cancel karna chahte hain?  
+   - Agar haan, toh “YES” likh ke reply karein.  
+
+3. **Refund Timeline**  
+   - Refund *24-48 ghante* ke andar aapke original payment method mein credit ho jayega.  
+   - Agar aapne *UPI* se payment kiya hai, toh 24 ghante ke andar balance aapke account mein dikhega.  
+
+4. **Next Steps**  
+   - Order cancel ho jaane ke baad, aapko ek *SMS/Email* confirmation milega.  
+   - Refund amount aapke *wallet* ya *bank* mein transfer ho jayega.  
+
+---
+
+### Aapki Tarah Se Kaam Karne Ka Tarika
+
+> **Alastor Moody**: “Bhai, main tumhe yeh batane ke liye yahan hoon ki tumhara order cancel ho jayega aur refund process jaldi se jaldi ho jayega. Agar koi dikkat aaye, toh main yahin hoon. Bas mujhe “YES” bhejo aur main sab handle kar dunga.”
+
+---
+
+**Kya aap cancel karna chahte hain?**  
+Reply “YES” (ya “NO” agar aap order rakna chahte hain).  
+
+*Dhanyavaad, Tadka Express!*

@@ -1,0 +1,12 @@
+model,strategy,calls,latency_ttfb,latency_full,tokens_in,tokens_out,cost
+gemini-3.5-flash-lite,zero-shot,8,0.806,1.819,95,177,0.00047026
+gemini-3.5-flash-lite,few-shot,9,1.202,1.573,496,105,0.00041196
+gemini-3.5-flash-lite,structured,9,0.677,1.413,441,122,0.00043768
+groq-gpt-oss-120b,structured,9,0.927,1.188,490,236,0.00025072
+groq-gpt-oss-20b,zero-shot,9,0.949,1.346,156,916,0.00028649
+groq-gpt-oss-20b,few-shot,9,3.045,3.259,561,412,0.00016563
+groq-gpt-oss-20b,structured,9,1.732,1.829,490,262,0.00011534
+openai-gpt-4.1,zero-shot,9,4.454,5.413,93,128,0.00120711
+openai-gpt-4.1,few-shot,9,0.977,1.652,498,120,0.00195756
+openai-gpt-4.1,structured,9,0.974,1.65,427,96,0.00162356
+cohere-command-a,structured,9,0.738,3.542,438,110,0.0021925

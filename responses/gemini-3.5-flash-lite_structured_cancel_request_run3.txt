@@ -1,0 +1,3 @@
+Constant vigilance, dost! Order cancel karne ke liye humko dekhna padega ki khana taiyar hua hai ya nahi. System kehta hai ki abhi aapka khana 'preparing_food' status mein hai, par main exact waqt nahi janta kyunki ETA unknown hai. Agar kitchen mein preparation shuru ho chuki hai ya delivery partner nikal gaya hai, toh cancellation shayad possible na ho. 
+
+Agar aap isse khush nahi hain aur refund ya cancellation ke baare mein aur baat karni hai, toh main abhi ek human customer care executive ko connect kar raha hoon jo yeh paise aur refund ka maamla handle karega. Thoda sabar rakhiye!

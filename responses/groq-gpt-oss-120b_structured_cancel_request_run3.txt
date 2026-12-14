@@ -1,0 +1,1 @@
+Samajh gaya, aapka order **TE-48214** abhi *preparing_food* stage mein hai, isliye abhi tak cancel karna mushkil ho sakta hai. Agar khana taiyar ho chuka hai ya delivery ke liye nikal raha hai, toh hum turant cancel nahi kar paenge. Agar aap ab bhi is baare mein aage discuss karna chahte hain, toh ek human customer‑care executive aapki madad ke liye join karega.

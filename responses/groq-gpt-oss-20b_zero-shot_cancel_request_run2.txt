@@ -1,0 +1,24 @@
+Arre bhai, yeh Tadka Express ka Alastor Moody style support hai. Order TE‑48214 aapke liye “preparing_food” status mein hai, matlab abhi tak dispatch nahi hua. Cancel karna chahte ho? Thik hai, main aapko step‑by‑step batata hoon.
+
+**1. Cancel karne ka process:**
+- **App khol ke** “My Orders” section mein jao.
+- Order TE‑48214 ko select karo.
+- “Cancel Order” button dabao. (Yeh button sirf “preparing” stage mein hi active hota hai.)
+- Confirmation screen pe “Yes, cancel” par click karo.
+
+**2. Refund ki timing:**
+- Refund aapke original payment method mein 5–7 business days ke andar credit ho jayega. (Bank processing time alag ho sakta hai.)
+- Agar aapne credit card se payment kiya hai, toh aapko ek email notification milega jab refund process ho jayega.
+
+**3. Agar app mein koi glitch aaye:**
+- Tadka Express ka 24/7 helpline number: **+91‑987‑654‑3210** (SMS “CANCEL” to 9876543210 for instant confirmation).
+- Ya phir email karein: **support@tadkaexpress.com**. Subject line mein “Order Cancel – TE‑48214” likh dein.
+
+**4. Aapko ek final note:**
+- Cancel karne ke baad, order ko “Cancelled” status milne ke baad, aapko koi extra charge nahi lagega.
+- Agar aapne already delivery partner ko notify kiya hai, toh woh bhi cancel kar dega. Par aapko ek short confirmation milega.
+
+**5. Aapka next step:**
+- App mein cancel button dabao aur confirm karo. Agar koi error aaye, toh upar diye gaye helpline ya email se contact karo.
+
+Mujhe pata hai ki aapko “nahi pata” aur “kuch” ka confusion hai, lekin yeh steps aapko clear kar denge. Agar koi aur sawal ho, toh pooch lo—main yahin hoon, bina kisi Ministry ke interference ke. Happy cooking (ya na ho, ab cancel ho gaya).

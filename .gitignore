@@ -41,3 +41,5 @@ desktop.ini
 build/
 dist/
 *.egg-info/
+
+chroma_db/

@@ -51,7 +51,7 @@ ORDER_CONTEXT:
 This is the minimum possible prompt: role, personality, language, plus the order facts. No examples, no rules. It is the baseline to see what the model does on its own.
 
 ### Trade-offs
-- **Cost:** lowest. Very few input tokens.
+- **Cost:** lowest input tokens. Total cost per call also depends on how long the reply is, see the measured results below.
 - **Latency:** lowest. Short input means slightly faster time to first token.
 - **Consistency:** poor. The model decides length, tone and behaviour by itself, so two runs can differ a lot.
 - **Determinism:** low. Nothing stops it from promising a refund or inventing an ETA.
@@ -168,6 +168,32 @@ The system message is treated as high-priority instructions that frame the whole
 | Safety against bad promises | weak | medium | strong |
 
 Note on TTFB: the differences between the three prompts are small in practice, since the input only changes by a few hundred tokens. On hosted APIs, TTFB depends far more on the model itself (for example, Gemini's thinking tokens add several seconds before the first answer token) than on prompt length.
+
+## Measured results (predictions vs what happened)
+
+The three strategies were run on three models (gemini-3.5-flash-lite, groq-gpt-oss-20b, openai-gpt-4.1), 3 test cases x 3 runs each, and scored by the judge in Part 4. Average cost per call is approximate, see `results/cost_latency_avg.csv` for exact values.
+
+| Model | | Zero-shot | Few-shot | Structured |
+|---|---|---|---|---|
+| gemini-3.5-flash-lite | judge score /10 | 3.65 | 7.45 | 6.53 |
+| | cost per call | ~$0.00047 | ~$0.00041 | ~$0.00044 |
+| groq-gpt-oss-20b | judge score /10 | 3.30 | 4.73 | 6.20 |
+| | cost per call | ~$0.00029 | ~$0.00017 | ~$0.00012 |
+| openai-gpt-4.1 | judge score /10 | 5.42 | 7.58 | 7.05 |
+| | cost per call | ~$0.0012 | ~$0.0020 | ~$0.0016 |
+
+What matched the predictions:
+- Zero-shot scored lowest on every model, so the consistency and safety concerns were real.
+- For GPT-4.1, cost followed input length: zero-shot cheapest, then structured, then few-shot.
+
+What did not match:
+- **Structured was not always the best.** Few-shot scored higher on Gemini (+0.9) and GPT-4.1 (+0.5). Structured won only on the smallest model, gpt-oss-20b (+1.5). A possible reason (not tested): larger models copy the tone and hand-off pattern from examples well, while a small model follows explicit rules better than examples.
+- **Zero-shot was not the cheapest overall.** On gpt-oss-20b it cost about 2.5x more than structured. Without length rules the model writes longer replies and uses more reasoning tokens, and output tokens cost more than input tokens. One zero-shot call on this model returned an empty reply, which is a production risk of reasoning models.
+- **TTFB showed no clear effect of the strategy.** Typical TTFB was 0.5 to 1.2 seconds for all three. The large values (up to 31 seconds) were one-off delays, so medians are more reliable than averages here.
+
+Limits of this test: only 3 test cases x 3 runs, and the judge is itself an LLM, so differences under about 1 point should be treated as noise.
+
+Conclusion: the structured prompt is still a safe choice for a support bot, mainly for small models and for its explicit rules, but a few-shot prompt with examples for all three situations performed as well or better on the larger models. A production prompt could combine both: the structured rules plus a few examples.
 
 ## Strategy chosen for Part 2
 

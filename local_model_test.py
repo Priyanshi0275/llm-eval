@@ -1,14 +1,28 @@
+"""
+local_model_test.py  (Part 3)
+Runs the SAME structured Hinglish prompt and test cases as chat_compare.py on a
+local model through Ollama, and measures TTFB, full latency, tokens, tokens/sec
+and system resource usage (RAM and GPU memory).
+
+Setup:
+    1. Install Ollama from ollama.com (it runs in the background on port 11434)
+    2. ollama pull qwen2.5:3b          (or any model listed in LOCAL_MODELS below)
+    3. pip install requests psutil
+Run:
+    python local_model_test.py
+"""
 import csv, json, subprocess, threading, time
 from pathlib import Path
 
 import psutil
 import requests
 
-
+# reuse the exact same prompt and test cases so the comparison is fair
 from chat_compare import SYSTEM_PROMPT, TESTS, TEMPERATURE, PAUSE_SECONDS
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 
+# Pick models your laptop can handle. Rough RAM needed: 3b ~3 GB, 7b ~6 GB.
 LOCAL_MODELS = [
     "qwen2.5:3b",
     # "gemma2:2b",
@@ -17,6 +31,7 @@ LOCAL_MODELS = [
 ]
 
 
+# ---------------------------------------------------------------- RESOURCES
 def ollama_ram_mb():
     """Total RAM used by all Ollama processes (the model weights live here)."""
     total = 0
@@ -40,6 +55,20 @@ def gpu_mem_mb():
         return 0.0
 
 
+def model_mem_mb():
+    """Ask Ollama how much memory the loaded model uses.
+    Returns (total_mb, vram_mb). total - vram is the part sitting in system RAM.
+    More reliable than process RSS, because Ollama memory-maps model weights."""
+    try:
+        d = requests.get("http://localhost:11434/api/ps", timeout=3).json()
+        models = d.get("models", [])
+        total = sum(m.get("size", 0) for m in models) / (1024 * 1024)
+        vram = sum(m.get("size_vram", 0) for m in models) / (1024 * 1024)
+        return total, vram
+    except Exception:
+        return 0.0, 0.0
+
+
 class PeakMonitor:
     """Samples RAM and GPU memory in a background thread, keeps the peak."""
     def __init__(self):
@@ -49,8 +78,9 @@ class PeakMonitor:
 
     def _run(self):
         while not self._stop.is_set():
-            self.peak_ram = max(self.peak_ram, ollama_ram_mb())
-            self.peak_gpu = max(self.peak_gpu, gpu_mem_mb())
+            total, vram = model_mem_mb()
+            self.peak_ram = max(self.peak_ram, total - vram, ollama_ram_mb())
+            self.peak_gpu = max(self.peak_gpu, vram, gpu_mem_mb())
             time.sleep(0.2)
 
     def __enter__(self):
@@ -63,6 +93,7 @@ class PeakMonitor:
         self._t.join()
 
 
+# ---------------------------------------------------------------- API CALL
 def call_ollama(model, system, user):
     start = time.perf_counter()
     first = None
@@ -73,7 +104,9 @@ def call_ollama(model, system, user):
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": user}],
         "stream": True,
-        "options": {"temperature": TEMPERATURE},
+        # num_predict caps the reply length. Small models can ramble or loop
+        # for thousands of tokens, which at ~13 tok/s on CPU looks like a freeze.
+        "options": {"temperature": TEMPERATURE, "num_predict": 300},
     }
     with requests.post(OLLAMA_URL, json=payload, stream=True, timeout=300) as r:
         r.raise_for_status()

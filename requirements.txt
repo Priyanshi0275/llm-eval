@@ -4,3 +4,6 @@ google-genai
 python-dotenv
 requests
 psutil
+chromadb
+pandas
+matplotlib

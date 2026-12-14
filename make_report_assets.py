@@ -36,6 +36,8 @@ PRICES = {
     "gemini-3.5-flash-lite": (0.30, 2.50),
     "groq-gpt-oss-120b": (0.33, 0.71),
     "groq-gpt-oss-20b": (0.17, 0.36),
+    "openai-gpt-4.1": (2.00, 8.00),        # matches the cost recorded in cost_latency_avg.csv
+    "cohere-command-a": (2.50, 10.00),     # matches the cost recorded in cost_latency_avg.csv
     "local-qwen2.5:3b": (0.0, 0.0),
 }
 
@@ -44,6 +46,8 @@ DISPLAY = {
     "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
     "groq-gpt-oss-120b": "gpt-oss-120b (Groq)",
     "groq-gpt-oss-20b": "gpt-oss-20b (Groq)",
+    "openai-gpt-4.1": "GPT-4.1 (OpenAI)",
+    "cohere-command-a": "Command A (Cohere)",
     "local-qwen2.5:3b": "Qwen2.5 3B (local)",
 }
 # model name in the CSVs -> name used inside evaluations.json
@@ -54,36 +58,45 @@ CALLS_PER_USER_PER_MONTH = 10          # 2 support chats a month x 5 bot replies
 USER_SCENARIOS = [1_000, 10_000, 100_000]
 
 # chart colours: fixed per model, from the validated categorical palette
-COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600"]
+COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#8e5bd9", "#d6336c"]
 INK, INK2, GRID, BASE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 
 
 # ---------------------------------------------------------------- DATA
 def load():
-    api = pd.read_csv(RES / "cost_latency.csv")
-    loc = pd.read_csv(RES / "local_benchmark.csv")
-    df = pd.concat([api, loc[api.columns]], ignore_index=True)
+    # Same six models and the same prompt (structured) that evaluations.json judged.
+    ev = json.loads((RES / "evaluations.json").read_text(encoding="utf-8"))
+    avg = pd.read_csv(RES / "cost_latency_avg.csv")
+    avg = avg[(avg["strategy"] == "structured") & avg["model"].isin(DISPLAY)]
+
+    # raw per-run rows: used for the dots on the latency charts and for exact repricing
+    raw = pd.read_csv(RES / "cost_latency.csv")
+    raw = raw[(raw["strategy"] == "structured") & raw["model"].isin(DISPLAY)]
+    loc = pd.read_csv(RES / "local_benchmark.csv")      # local run = structured prompt
+    loc["strategy"] = "structured"
+    loc["run"] = loc.groupby("test_case").cumcount() + 1
+    df = pd.concat([raw, loc[raw.columns]], ignore_index=True)
 
     price_in = df["model"].map(lambda m: PRICES[m][0])
     price_out = df["model"].map(lambda m: PRICES[m][1])
     df["cost_repriced"] = (df["tokens_in"] * price_in
                            + df["tokens_out"] * price_out) / 1_000_000
 
-    ev = json.loads((RES / "evaluations.json").read_text(encoding="utf-8"))
-    order = list(DISPLAY)                              # fixed model order
     rows = []
-    for m in order:
+    for m in DISPLAY:                                   # fixed model order
         d = df[df["model"] == m]
+        a = avg[avg["model"] == m]
+        src = a.iloc[0] if len(a) else None             # cost_latency_avg.csv row
         rows.append({
             "model": m,
             "name": DISPLAY[m],
-            "ttfb_mean": d["latency_ttfb"].mean(),
+            "ttfb_mean": src["latency_ttfb"] if src is not None else d["latency_ttfb"].mean(),
             "ttfb_min": d["latency_ttfb"].min(),
             "ttfb_max": d["latency_ttfb"].max(),
-            "full_mean": d["latency_full"].mean(),
-            "tokens_in": d["tokens_in"].mean(),
-            "tokens_out": d["tokens_out"].mean(),
-            "cost_csv": d["cost"].mean(),
+            "full_mean": src["latency_full"] if src is not None else d["latency_full"].mean(),
+            "tokens_in": src["tokens_in"] if src is not None else d["tokens_in"].mean(),
+            "tokens_out": src["tokens_out"] if src is not None else d["tokens_out"].mean(),
+            "cost_csv": src["cost"] if src is not None else d["cost"].mean(),
             "cost_call": d["cost_repriced"].mean(),
             "quality": ev["model_scores"][EVAL_KEY.get(m, m)]["overall"],
         })
@@ -104,7 +117,7 @@ def _style(ax, title, subtitle, xlabel):
 
 
 def hbar(stats, col, title, subtitle, xlabel, fname, fmt, dots=None, zero_note=None):
-    fig, ax = plt.subplots(figsize=(8.2, 3.6), dpi=160)
+    fig, ax = plt.subplots(figsize=(8.2, 4.6), dpi=160)
     n = len(stats)
     ypos = list(range(n))[::-1]                       # first model on top
     vmax = stats[col].max()

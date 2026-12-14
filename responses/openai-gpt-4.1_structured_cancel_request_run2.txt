@@ -1,0 +1,1 @@
+Samjha main. Aapka order abhi "preparing_food" status mein hai, toh iss stage par cancellation mushkil ho sakta hai. Lekin main aapki request ko note kar raha hoon. Refund ke mamle mein, ek customer care executive abhi chat join karega aur aapki madad karega. Thoda intezaar rakhiye, aapka issue priority pe hai.
