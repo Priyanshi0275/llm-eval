@@ -102,14 +102,3 @@ GEMINI_API_KEY = "your_key"
 GROQ_API_KEY = "your_key"
 OPENROUTER_API_KEY = "your_key"
 ```
-
-The local Ollama option only works on a computer that is running Ollama, so it will not work on the hosted app. The RAG option needs `chromadb` in `requirements.txt` and downloads a small embedding model on first use.
-
-## Honest notes
-
-- Small sample: 3 test messages x 3 runs per model and prompt (the local model only 1 run each). Small score gaps are within noise.
-- The judge is an LLM (Claude Sonnet 5.5, a different family from every tested model), not a human. 4 of the 97 saved replies have no judge score yet. Re-running `automated_eval.py` fills them in.
-- GPT-4.1 and Command A are called through OpenRouter, which adds one network hop. Latency includes the network path from India and any free-tier queueing.
-- Groq prices come from a third-party tracker and should be checked in the Groq console. The costs saved in `cost_latency.csv` use older Groq prices, which is why `cost_latency_repriced.csv` exists.
-- Zero-shot and few-shot were run on 3 models only (Gemini, GPT-4.1, gpt-oss-20b). The other models were run with the structured prompt only.
-- The RAG and caching test used a very small knowledge base and 3 messages, and its replies were not scored by the judge.
